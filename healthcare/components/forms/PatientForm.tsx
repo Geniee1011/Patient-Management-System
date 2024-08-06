@@ -8,9 +8,11 @@ import { Form } from "@/components/ui/form"
 
 import CustomFormField from "./CustomFormField"
 import SubmitButton from "../ui/SubmitButton"
+
 import { useState } from "react"
 import { UserFormValidation } from "@/lib/validation"
-import { useRouter } from "next/router"
+import { useRouter } from "next/navigation"
+import { createUser } from "@/lib/actions/patient.actions"
 
 
 export enum FormFieldType {
@@ -25,7 +27,7 @@ export enum FormFieldType {
 
 
 const PatientForm = () => {
-    // const router = useRouter();
+    const router = useRouter();
     const [isLoading, setIsLoading] = useState(false);
 
     const form = useForm<z.infer<typeof UserFormValidation>>({
@@ -42,17 +44,17 @@ const PatientForm = () => {
         setIsLoading(true);
 
         try {
-            // const userData = {
-            //     name: values.name,
-            //     email: values.email,
-            //     phone: values.phone,
-            // };
+            const userData = {
+                name: values.name,
+                email: values.email,
+                phone: values.phone,
+            };
 
-            // const newUser = await createUser(userData);
+            const newUser = await createUser(userData);
 
-            // if (newUser) {
-            //     router.push(`/patients/${newUser.$id}/register`);
-            // }
+            if (newUser) {
+                router.push(`/patients/${newUser.$id}/register`);
+            }
         } catch (error) {
             console.log(error);
         }
